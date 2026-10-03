@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peregen AI — Pre-Seed Pitch Deck (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------------------
+       CSS Reset & Base Tokens
+       ------------------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Colors */
+      --bg-primary: #07090E;
+      --bg-secondary: #0B0F19;
+      --bg-card: #0D121F;
+      --bg-card-hover: #131A2D;
+      --bg-card-highlight: rgba(6, 182, 212, 0.04);
+      --bg-card-green: rgba(16, 185, 129, 0.04);
+      --bg-card-danger: rgba(239, 68, 68, 0.05);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(6, 182, 212, 0.35);
+      --border-emerald: rgba(16, 185, 129, 0.35);
+      --border-danger: rgba(239, 68, 68, 0.35);
+
+      --accent-cyan: #06B6D4;
+      --accent-cyan-bright: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-emerald-bright: #34D399;
+      --accent-danger: #EF4444;
+      --accent-amber: #F59E0B;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --text-faint: #475569;
+
+      /* Typography */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dimensions */
+      --slide-width: 16in;
+      --slide-height: 9in;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    /* -------------------------------------------------------------------------
+       16:9 Slide Canvas System & Print Rules
+       ------------------------------------------------------------------------- */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background-color: var(--bg-primary) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide {
+        width: 16in !important;
+        height: 9in !important;
+        max-width: 16in !important;
+        max-height: 9in !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+      }
+
+      .deck-hud, .no-print {
+        display: none !important;
+      }
+    }
+
+    .slide {
+      width: 16in;
+      height: 9in;
+      min-width: 16in;
+      min-height: 9in;
+      max-width: 16in;
+      max-height: 9in;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.65in 0.85in;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+
+    /* Subtle ambient background glow for signature aesthetic */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, rgba(7, 9, 14, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* -------------------------------------------------------------------------
+       Header Components
+       ------------------------------------------------------------------------- */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #0284C7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: #07090E;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .brand-name .accent {
+      color: var(--accent-cyan);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* -------------------------------------------------------------------------
+       Typography & Eyebrows
+       ------------------------------------------------------------------------- */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-cyan);
+    }
+
+    .eyebrow--emerald {
+      color: var(--accent-emerald);
+    }
+
+    .eyebrow--emerald::before {
+      background-color: var(--accent-emerald);
+    }
+
+    .eyebrow--danger {
+      color: var(--accent-danger);
+    }
+
+    .eyebrow--danger::before {
+      background-color: var(--accent-danger);
+    }
+
+    .slide-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .slide-subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-width: 90%;
+      margin-bottom: 24px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------------------
+       Grid Layouts
+       ------------------------------------------------------------------------- */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------------------
+       Card Styling & Highlights
+       ------------------------------------------------------------------------- */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .card--highlight {
+      background: var(--bg-card-highlight);
+      border-color: var(--border-accent);
+      box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.15);
+    }
+
+    .card--green {
+      background: var(--bg-card-green);
+      border-color: var(--border-emerald);
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
+    }
+
+    .card--danger {
+      background: var(--bg-card-danger);
+      border-color: var(--border-danger);
+      box-shadow: 0 0 25px -5px rgba(239, 68, 68, 0.15);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-metric {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-metric .accent {
+      color: var(--accent-cyan);
+    }
+
+    .card-metric .emerald {
+      color: var(--accent-emerald);
+    }
+
+    .card-metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* -------------------------------------------------------------------------
+       Callouts & Quote Box
+       ------------------------------------------------------------------------- */
+    .quote-box {
+      background: rgba(6, 182, 212, 0.04);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 24px;
+      margin-top: 20px;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quote-box--emerald {
+      background: rgba(16, 185, 129, 0.04);
+      border-left-color: var(--accent-emerald);
+    }
+
+    /* -------------------------------------------------------------------------
+       Slide Footer
+       ------------------------------------------------------------------------- */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .accent {
+      color: var(--accent-cyan);
+    }
+
+    .emerald {
+      color: var(--accent-emerald);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 01 Scaffolding Placeholder (Task 1) -->
+  <section class="slide" id="slide-1">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">PRE-SEED PITCH DECK</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">PRE-SEED PITCH DECK · AUSTIN, TX · 2026</div>
+      <h1 class="slide-title">PEREGEN <span class="accent">AI</span></h1>
+      <p class="slide-subtitle">The Cognitive Memory & Living Persona Middleware for Conversational AI, Customer Care & Embodied Robotics.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-title">Cognitive Memory Graph</div>
+          <div class="card-desc">Asynchronous sleep-cycle memory consolidation with compounding episodic depth.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Living Persona Matrix</div>
+          <div class="card-desc">Human-like psychological fidelity, emotional nuance, and zero persona drift.</div>
+        </div>
+        <div class="card card--green">
+          <div class="card-title">Substrate Portability</div>
+          <div class="card-desc">Decoupled stateful runtime operating seamlessly across web, care devices, and robotics.</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        "Turning disposable, forgetful AI interactions into enduring human-like relationships."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Eric Perez · Founder & Lead Architect · support@peregenai.com · Austin, TX</div>
+      <div class="footer-counter">01 / 14</div>
+    </footer>
+  </section>
+
+</body>
+</html>
