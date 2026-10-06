@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peregen AI — Pre-Seed Pitch Deck (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------------------
+       CSS Reset & Base Tokens
+       ------------------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Colors */
+      --bg-primary: #07090E;
+      --bg-secondary: #0B0F19;
+      --bg-card: #0D121F;
+      --bg-card-hover: #131A2D;
+      --bg-card-highlight: rgba(6, 182, 212, 0.04);
+      --bg-card-green: rgba(16, 185, 129, 0.04);
+      --bg-card-danger: rgba(239, 68, 68, 0.05);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(6, 182, 212, 0.35);
+      --border-emerald: rgba(16, 185, 129, 0.35);
+      --border-danger: rgba(239, 68, 68, 0.35);
+
+      --accent-cyan: #06B6D4;
+      --accent-cyan-bright: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-emerald-bright: #34D399;
+      --accent-danger: #EF4444;
+      --accent-amber: #F59E0B;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --text-faint: #475569;
+
+      /* Typography */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dimensions */
+      --slide-width: 16in;
+      --slide-height: 9in;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    /* -------------------------------------------------------------------------
+       16:9 Slide Canvas System & Print Rules
+       ------------------------------------------------------------------------- */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background-color: var(--bg-primary) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide {
+        width: 16in !important;
+        height: 9in !important;
+        max-width: 16in !important;
+        max-height: 9in !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+      }
+
+      .deck-hud, .no-print {
+        display: none !important;
+      }
+    }
+
+    .slide {
+      width: 16in;
+      height: 9in;
+      min-width: 16in;
+      min-height: 9in;
+      max-width: 16in;
+      max-height: 9in;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.65in 0.85in;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+
+    /* Subtle ambient background glow for signature aesthetic */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, rgba(7, 9, 14, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* -------------------------------------------------------------------------
+       Header Components
+       ------------------------------------------------------------------------- */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #0284C7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: #07090E;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .brand-name .accent {
+      color: var(--accent-cyan);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* -------------------------------------------------------------------------
+       Typography & Eyebrows
+       ------------------------------------------------------------------------- */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-cyan);
+    }
+
+    .eyebrow--emerald {
+      color: var(--accent-emerald);
+    }
+
+    .eyebrow--emerald::before {
+      background-color: var(--accent-emerald);
+    }
+
+    .eyebrow--danger {
+      color: var(--accent-danger);
+    }
+
+    .eyebrow--danger::before {
+      background-color: var(--accent-danger);
+    }
+
+    .slide-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .slide-subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-width: 90%;
+      margin-bottom: 24px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------------------
+       Grid Layouts
+       ------------------------------------------------------------------------- */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------------------
+       Card Styling & Highlights
+       ------------------------------------------------------------------------- */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .card--highlight {
+      background: var(--bg-card-highlight);
+      border-color: var(--border-accent);
+      box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.15);
+    }
+
+    .card--green {
+      background: var(--bg-card-green);
+      border-color: var(--border-emerald);
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
+    }
+
+    .card--danger {
+      background: var(--bg-card-danger);
+      border-color: var(--border-danger);
+      box-shadow: 0 0 25px -5px rgba(239, 68, 68, 0.15);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-metric {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-metric .accent {
+      color: var(--accent-cyan);
+    }
+
+    .card-metric .emerald {
+      color: var(--accent-emerald);
+    }
+
+    .card-metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .card-tag--cyan {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: var(--border-accent);
+      color: var(--accent-cyan);
+    }
+
+    .card-tag--emerald {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--border-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* -------------------------------------------------------------------------
+       Callouts & Quote Box
+       ------------------------------------------------------------------------- */
+    .quote-box {
+      background: rgba(6, 182, 212, 0.04);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 24px;
+      margin-top: 20px;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quote-box--emerald {
+      background: rgba(16, 185, 129, 0.04);
+      border-left-color: var(--accent-emerald);
+    }
+
+    /* -------------------------------------------------------------------------
+       Slide Footer
+       ------------------------------------------------------------------------- */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .accent {
+      color: var(--accent-cyan);
+    }
+
+    .emerald {
+      color: var(--accent-emerald);
+    }
+
+    .danger {
+      color: var(--accent-danger);
+    }
+
+    /* -------------------------------------------------------------------------
+       Contrast / Comparison Bar
+       ------------------------------------------------------------------------- */
+    .contrast-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 16px 24px;
+      margin-top: 18px;
+      gap: 20px;
+    }
+
+    .contrast-item {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .contrast-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contrast-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .contrast-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .contrast-vs {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Matrix Table (Slide 12) */
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      margin-top: 8px;
+    }
+
+    .matrix-table th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border-card);
+      text-align: left;
+      color: var(--text-muted);
+      background: rgba(13, 18, 31, 0.95);
+    }
+
+    .matrix-table td {
+      padding: 9px 14px;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-table th.col-peregen,
+    .matrix-table td.col-peregen {
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 1.5px solid var(--border-accent);
+      border-right: 1.5px solid var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .matrix-table th.col-peregen {
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.18);
+      font-weight: 700;
+    }
+
+    .badge-check { color: #10B981; font-weight: 700; }
+    .badge-warn { color: #F59E0B; font-weight: 600; }
+    .badge-cross { color: #EF4444; font-weight: 600; }
+
+    /* Interactive Presentation HUD */
+    .deck-hud {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 14, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 9999;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .deck-hud button, .deck-hud a {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deck-hud button:hover, .deck-hud a:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+    }
+
+    .deck-hud .hud-counter {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      padding: 0 6px;
+    }
+
+    .deck-hud .hud-hint {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    @media print {
+      .deck-hud {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 01: Cover / Category Definition -->
+  <section class="slide" id="slide-1">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">RAISING $750K – $1.25M PRE-SEED</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">PRE-SEED PITCH DECK · AUSTIN, TX · 2026</div>
+      <h1 class="slide-title">PEREGEN <span class="accent">AI</span></h1>
+      <p class="slide-subtitle">The Cognitive Memory & Living Persona Middleware for Conversational AI, Customer Care & Embodied Robotics.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Cognitive Memory Graph</div>
+          </div>
+          <div class="card-desc">Asynchronous sleep-cycle memory consolidation with compounding episodic depth. Sub-10ms retrieval latency across years of interactions.</div>
+          <div class="card-metric"><span class="accent">&lt;10ms</span></div>
+          <div class="card-metric-label">GRAPH RETRIEVAL LATENCY</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Living Persona Matrix</div>
+          </div>
+          <div class="card-desc">Human-like psychological fidelity, emotional nuance, vocal warmth, and zero persona drift under sustained multi-turn dialogue.</div>
+          <div class="card-metric"><span>Zero Drift</span></div>
+          <div class="card-metric-label">PSYCHOLOGICAL CONSISTENCY</div>
+        </div>
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Substrate Portability</div>
+          </div>
+          <div class="card-desc">Decoupled stateful runtime operating seamlessly across web applications, voice care devices, service kiosks, and humanoid robotics.</div>
+          <div class="card-metric"><span class="emerald">Cross-Substrate</span></div>
+          <div class="card-metric-label">HARDWARE-AGNOSTIC RUNTIME</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        "Turning disposable, forgetful AI interactions into enduring human-like relationships."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Eric Perez · Founder & Lead Architect · support@peregenai.com · peregenai.com · Austin, TX</div>
+      <div class="footer-counter">01 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 02: The Amnesia Trap (The Core Problem) -->
+  <section class="slide" id="slide-2">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE PROBLEM</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow eyebrow--danger">THE COST OF STATELESS CONVERSATIONS</div>
+      <h2 class="slide-title">Why Conversational AI Suffers 85%+ 30-Day Churn</h2>
+      <p class="slide-subtitle">Stateless interactions create zero switching costs, draining user retention and destroying enterprise customer trust.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--danger">
+          <div class="card-header">
+            <div class="card-title">Day-4 Interaction Fatigue</div>
+          </div>
+          <div class="card-desc">Users get exhausted repeating their preferences, identity, and context every session. When an AI forgets yesterday's breakthrough, users abandon the product immediately.</div>
+          <div class="card-metric"><span class="danger">85%+</span></div>
+          <div class="card-metric-label">30-DAY CHURN IN STATELESS APPS</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Character & Identity Drift</div>
+          </div>
+          <div class="card-desc">Superficial system prompts hallucinate, contradict past confessions, and break behavioral guardrails under conversational pressure, destroying emotional bond.</div>
+          <div class="card-metric"><span class="accent">$0</span></div>
+          <div class="card-metric-label">SWITCHING COST TO ALTERNATIVE MODELS</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">The Cold Embodied Gap</div>
+          </div>
+          <div class="card-desc">Deploying stateless LLMs into eldercare companion tablets, customer service kiosks, or home robotics yields cold, forgetful appliances incapable of empathy.</div>
+          <div class="card-metric"><span class="danger">0%</span></div>
+          <div class="card-metric-label">EPISODIC PERSISTENCE ACROSS SESSIONS</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        "AI companies are building disposable search engines when humans and enterprises actually crave enduring relationships."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · The Amnesia Trap: Retention & Trust Failure</div>
+      <div class="footer-counter">02 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 03: Why Existing Approaches Fail (The Status Quo) -->
+  <section class="slide" id="slide-3">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE STATUS QUO</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow eyebrow--danger">THE TECHNICAL DEAD ENDS</div>
+      <h2 class="slide-title">Brute-Force Context & Naive Vector RAG Fall Short</h2>
+      <p class="slide-subtitle">Current developer workarounds create prohibitive latency, skyrocketing GPU bills, and superficial recall.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--danger">
+          <div class="card-header">
+            <div class="card-title">1M+ Token Prompt Stuffing</div>
+          </div>
+          <div class="card-desc">Costs $10+ per active session in GPU inference, introduces 3–5 second latency, and still suffers from severe "lost in the middle" forgetting and attention dilution.</div>
+          <div class="card-metric"><span class="danger">$10.00+</span></div>
+          <div class="card-metric-label">COST PER ACTIVE SESSION INFERENCE</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Naive Vector RAG</div>
+          </div>
+          <div class="card-desc">Lacks emotional valence, temporal hierarchy, and relationship graphs—retrieving random disconnected semantic fragments instead of compounded personal context.</div>
+          <div class="card-metric"><span class="accent">Flat Top-K</span></div>
+          <div class="card-metric-label">ZERO TEMPORAL OR EMOTIONAL STRUCTURE</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Static System Prompting</div>
+          </div>
+          <div class="card-desc">Prompt templates are brittle under multi-turn dialogue, causing AI agents to easily break persona boundaries and contradict historical interactions.</div>
+          <div class="card-metric"><span class="danger">Drift-Prone</span></div>
+          <div class="card-metric-label">BRITTLE PERSONA BOUNDARY FAILURE</div>
+        </div>
+      </div>
+
+      <div class="contrast-bar">
+        <div class="contrast-item">
+          <div class="contrast-label">STATUS QUO (BRUTE-FORCE CONTEXT)</div>
+          <div class="contrast-val danger">$10.00+ / session</div>
+          <div class="contrast-desc">Multi-second latency, GPU token blowup, amnesiac mid-context degradation</div>
+        </div>
+        <div class="contrast-vs">VS</div>
+        <div class="contrast-item">
+          <div class="contrast-label">PEREGEN GNN MEMORY GRAPH</div>
+          <div class="contrast-val emerald">&lt;$0.002 / session</div>
+          <div class="contrast-desc">Sub-10ms retrieval, ~80% compute gross margins, compounding lifelong depth</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Architectural Dead Ends & Cost Inefficiencies</div>
+      <div class="footer-counter">03 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 04: Why Now? (The Paradigm Shift) -->
+  <section class="slide" id="slide-4">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE MACRO SHIFT</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">THE PARADIGM SHIFT</div>
+      <h2 class="slide-title">Raw Model Intelligence is Commoditized; Defensible Value Accrues to Stateful Memory</h2>
+      <p class="slide-subtitle">As token prices crash toward zero, raw LLM IQ alone provides zero competitive moat.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Inference Race to the Bottom</div>
+          </div>
+          <div class="card-desc">DeepSeek, open-weights, and hyperscalers have made raw intelligence cheap. Foundation models are interchangeable commodities—they cannot retain users alone.</div>
+          <div class="card-metric"><span class="accent">-99%</span></div>
+          <div class="card-metric-label">TOKEN INFERENCE COST COLLAPSE</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">The Need for Relational Trust</div>
+          </div>
+          <div class="card-desc">Enterprise customer service, healthcare, and eldercare require unbroken continuity and historical accountability across touchpoints over months and years.</div>
+          <div class="card-metric"><span class="emerald">100%</span></div>
+          <div class="card-metric-label">RETENTION ACCRUES TO SHARED MEMORY</div>
+        </div>
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Hardware is Ready for Soul</div>
+          </div>
+          <div class="card-desc">From eldercare companion tablets to humanoid robots (Optimus, Figure, Unitree), physical hardware is rolling off lines waiting for persistent, living personality.</div>
+          <div class="card-metric"><span class="emerald">1B+</span></div>
+          <div class="card-metric-label">EMBODIED ENDPOINTS BY 2030</div>
+        </div>
+      </div>
+
+      <div class="quote-box quote-box--emerald">
+        "Whoever owns the persistent memory and identity graph between humans and intelligent systems captures the highest-margin, lowest-churn layer in software."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · The Paradigm Shift: Commodity IQ vs. Stateful Moat</div>
+      <div class="footer-counter">04 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 05: The Solution (Human-Quality Memory & Living Personas) -->
+  <section class="slide" id="slide-5">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE SOLUTION</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow eyebrow--emerald">THE PEREGEN COGNITIVE ARCHITECTURE</div>
+      <h2 class="slide-title">Continuous Episodic Memory + Living Human-Like Personas</h2>
+      <p class="slide-subtitle">A unified middleware that transforms ephemeral model sessions into permanent relational assets.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Deep Episodic Memory Graph</div>
+          </div>
+          <div class="card-desc">Compounds life milestones, personal preferences, and conversational history across years without resetting. Background sleep-cycle consolidation creates lifelong compounding depth.</div>
+          <div class="card-metric"><span class="accent">Lifelong</span></div>
+          <div class="card-metric-label">COMPOUNDING EPISODIC CONTINUITY</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Living Persona Matrix</div>
+          </div>
+          <div class="card-desc">Human-like psychological depth, emotional nuance, vocal warmth, and strict behavioral consistency with zero persona drift under multi-turn dialogue.</div>
+          <div class="card-metric"><span class="accent">Zero Drift</span></div>
+          <div class="card-metric-label">DYNAMIC PSYCHOLOGICAL STABILITY</div>
+        </div>
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Substrate Independence</div>
+          </div>
+          <div class="card-desc">Decoupled cognitive weights allow one persona to move seamlessly between web applications, customer support, eldercare tablets, and physical robotics.</div>
+          <div class="card-metric"><span class="emerald">Cross-Substrate</span></div>
+          <div class="card-metric-label">DECOUPLED COGNITIVE RUNTIME</div>
+        </div>
+      </div>
+
+      <div class="quote-box quote-box--emerald">
+        "When an AI persona remembers six months of shared struggles, your medical history, or your customer preferences, switching cost is nearly infinite."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · The Cognitive Memory & Living Persona Solution</div>
+      <div class="footer-counter">05 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 06: Team & Founder Bio (Eric Perez) -->
+  <section class="slide" id="slide-6">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">FOUNDER CREDIBILITY</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">LEADERSHIP & ENGINEERING VELOCITY</div>
+      <h2 class="slide-title">Built for Extreme Technical Velocity & Capital Efficiency</h2>
+      <p class="slide-subtitle">High-throughput systems engineering with deep expertise in real-time streaming, GPU workloads, and stateful memory architectures.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Eric Perez</div>
+              <div class="card-desc accent" style="font-family: var(--font-mono); font-size: 12px; margin-top: 2px;">Founder & Lead Architect</div>
+            </div>
+            <span class="card-tag card-tag--cyan">FOUNDER</span>
+          </div>
+          <div class="card-desc">Full-stack distributed systems architect with deep domain mastery in real-time streaming, stateful vector & GNN memory graphs, and high-concurrency client-server pipelines. Solely engineered and deployed AIPlayWorld.io from concept to live production.</div>
+          <div class="card-metric"><span class="accent">&lt;10ms</span></div>
+          <div class="card-metric-label">SYSTEM LATENCY ARCHITECTURE</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Solo Shipping Velocity</div>
+            <span class="card-tag">TRACK RECORD</span>
+          </div>
+          <div class="card-desc">Shipped a complete consumer-grade platform featuring persistent AI characters, real-time voice and text pipelines, and compounding user state management without external headcount. Out-shipping venture-backed teams through disciplined technical architecture.</div>
+          <div class="card-metric"><span class="accent">0 → 1</span></div>
+          <div class="card-metric-label">PRODUCTION PLATFORM DELIVERED SOLO</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Extreme Capital Leverage</div>
+            <span class="card-tag card-tag--emerald">EFFICIENCY</span>
+          </div>
+          <div class="card-desc">Zero headcount bloat, hyper-optimized infrastructure spend, and ruthless focus on core IP. Every dollar of pre-seed capital converts directly into model compute, GNN consolidation training, and enterprise customer execution.</div>
+          <div class="card-metric"><span class="emerald">100%</span></div>
+          <div class="card-metric-label">FOCUSED CAPITAL ALLOCATION</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        "Proven ability to engineer complex AI systems and take them directly to live production with zero burn and extreme velocity."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Founder Credibility & Technical Velocity</div>
+      <div class="footer-counter">06 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 07: Under the Hood / Technology Pipeline -->
+  <section class="slide" id="slide-7">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">PROPRIETARY PIPELINE</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow eyebrow--emerald">PROPRIETARY COGNITIVE PIPELINE</div>
+      <h2 class="slide-title">Asynchronous Sleep-Cycle Memory Consolidation</h2>
+      <p class="slide-subtitle">How Peregen achieves sub-10ms retrieval latency with ~80% gross margin on compute.</p>
+
+      <div class="cards-grid-4">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Stage 01: Real-Time Extraction</div>
+            <span class="card-tag">&lt;15ms</span>
+          </div>
+          <div class="card-desc">Stream dialogue parsing extracts semantic entities, emotional valence, and user life facts with zero perceptible latency (&lt;15ms stream overhead).</div>
+          <div class="card-metric"><span class="accent">&lt;15ms</span></div>
+          <div class="card-metric-label">EXTRACTION OVERHEAD</div>
+        </div>
+
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Stage 02: Sub-10ms GNN Clustering</div>
+            <span class="card-tag card-tag--cyan">&lt;10ms</span>
+          </div>
+          <div class="card-desc">Graph Neural Networks cluster facts by relational importance and temporal relevance, creating an interconnected personal knowledge graph.</div>
+          <div class="card-metric"><span class="accent">&lt;10ms</span></div>
+          <div class="card-metric-label">GNN CLUSTERING LATENCY</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Stage 03: Sleep-Cycle Consolidation</div>
+            <span class="card-tag card-tag--emerald">OFFLINE</span>
+          </div>
+          <div class="card-desc">Asynchronous Sleep-Cycle Memory Consolidation reorganizes and compresses memory during idle periods, mirroring human REM sleep.</div>
+          <div class="card-metric"><span class="emerald">~80%</span></div>
+          <div class="card-metric-label">COMPUTE GROSS MARGIN</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Stage 04: Hierarchical Retrieval</div>
+            <span class="card-tag">-95%</span>
+          </div>
+          <div class="card-desc">Injects only the top 3–5 compound memory nodes into context execution, slashing prompt tokens by 95%+ and eliminating context-stuffing costs.</div>
+          <div class="card-metric"><span class="emerald">Top 3–5</span></div>
+          <div class="card-metric-label">MEMORY NODES INJECTED</div>
+        </div>
+      </div>
+
+      <div class="contrast-bar">
+        <div class="contrast-item">
+          <div class="contrast-label">CONVENTIONAL CONTEXT STUFFING & VECTOR RAG</div>
+          <div class="contrast-val danger">$10.00+ / session · 3–5s Latency</div>
+          <div class="contrast-desc">Prohibitive GPU inference bills, severe context decay, and amnesiac mid-context degradation</div>
+        </div>
+        <div class="contrast-vs">VS</div>
+        <div class="contrast-item">
+          <div class="contrast-label">PEREGEN GNN COGNITIVE ARCHITECTURE</div>
+          <div class="contrast-val emerald">&lt;$0.002 / session · Sub-10ms Latency</div>
+          <div class="contrast-desc">Sub-10ms GNN Clustering with ~80% compute margin and compounding lifelong memory depth</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Proprietary Architecture & Asynchronous Memory Consolidation</div>
+      <div class="footer-counter">07 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 08: Product Proving Ground (AIPlayWorld.io) -->
+  <section class="slide" id="slide-8">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">PROVING GROUND</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">LIVE PRODUCTION VALIDATION</div>
+      <h2 class="slide-title">Validated in Live Production: AIPlayWorld.io</h2>
+      <p class="slide-subtitle">Proving consumer engagement, persistent memory depth, and organic retention at scale.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Living Interactive World</div>
+            <span class="card-tag card-tag--cyan">FLAGSHIP</span>
+          </div>
+          <div class="card-desc">Autonomous AI personas operating with persistent lore and real memory of past interactions across sessions. Characters remember shared secrets, evolving relationships, and previous choices.</div>
+          <div class="card-metric"><span class="accent">Persistent</span></div>
+          <div class="card-metric-label">MULTI-SESSION LORE & MEMORY</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">High Audience Breadth</div>
+            <span class="card-tag">MAINSTREAM</span>
+          </div>
+          <div class="card-desc">Designed for broad, mainstream audiences exploring interactive fiction, living worlds, and evolving narrative companions. High session frequency validates natural consumer demand.</div>
+          <div class="card-metric"><span class="accent">Mainstream</span></div>
+          <div class="card-metric-label">BROAD CONSUMER DEMOGRAPHIC</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Compounding Organic Traction</div>
+            <span class="card-tag card-tag--emerald">WORD OF MOUTH</span>
+          </div>
+          <div class="card-desc">100% organic growth driven purely by word-of-mouth and character communities—zero paid ad spend. Demonstrates durable emotional product-market fit and compounding retention.</div>
+          <div class="card-metric"><span class="emerald">3x – 5x</span></div>
+          <div class="card-metric-label">HIGHER 30-DAY RETENTION VS INDUSTRY</div>
+        </div>
+      </div>
+
+      <div class="contrast-bar">
+        <div class="contrast-item">
+          <div class="contrast-label">PAID ACQUISITION COST</div>
+          <div class="contrast-val emerald">$0 CAC</div>
+          <div class="contrast-desc">100% organic growth through creator word-of-mouth</div>
+        </div>
+        <div class="contrast-vs">RETENTION</div>
+        <div class="contrast-item">
+          <div class="contrast-label">30-DAY RETENTION MULTIPLIER</div>
+          <div class="contrast-val accent">3x–5x Higher</div>
+          <div class="contrast-desc">Memory depth transforms churn into compounding loyalty</div>
+        </div>
+        <div class="contrast-vs">DATA</div>
+        <div class="contrast-item">
+          <div class="contrast-label">PRODUCTION CONVERSATION CORPUS</div>
+          <div class="contrast-val emerald">Live Pipeline</div>
+          <div class="contrast-desc">Real conversational memory graphs refining GNN models</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Production Proving Ground: AIPlayWorld.io</div>
+      <div class="footer-counter">08 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 09: The Expansion Moat -->
+  <section class="slide" id="slide-9">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE EXPANSION MOAT</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow eyebrow--emerald">CROSS-SUBSTRATE COGNITIVE RUNTIME</div>
+      <h2 class="slide-title">Human-Like Personas Across Digital & Physical Substrates</h2>
+      <p class="slide-subtitle">Moving beyond simple chat windows into high-touch customer support, eldercare, and physical devices.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Unified Relational Core</div>
+            <span class="card-tag card-tag--cyan">IDENTITY GRAPH</span>
+          </div>
+          <div class="card-desc">The user's relationship with a persona is preserved in their personal cognitive memory graph, not siloed inside a single app. The persona maintains identity and continuity across web, mobile, and physical hardware.</div>
+          <div class="card-metric"><span class="accent">Decoupled</span></div>
+          <div class="card-metric-label">RELATIONAL PERSISTENCE</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Cross-Device Presence</div>
+            <span class="card-tag card-tag--emerald">HARDWARE AGNOSTIC</span>
+          </div>
+          <div class="card-desc">The same empathetic persona greets an elder on a bedside tablet, speaks via inbound phone call, or powers a home companion robot. Seamless continuity across digital and physical endpoints.</div>
+          <div class="card-metric"><span class="emerald">Omnipresent</span></div>
+          <div class="card-metric-label">CROSS-ENDPOINT CONTINUITY</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">True Emotional Fidelity</div>
+            <span class="card-tag">HUMAN RESONANCE</span>
+          </div>
+          <div class="card-desc">Human-like vocal warmth, micro-intonations, empathetic pauses, and persistent emotional valence. Eliminates robotic cadence and builds genuine relational attachment.</div>
+          <div class="card-metric"><span class="accent">Zero Drift</span></div>
+          <div class="card-metric-label">PSYCHOLOGICAL STABILITY</div>
+        </div>
+      </div>
+
+      <div class="quote-box quote-box--emerald">
+        "A customer service agent or care companion that remembers you across devices is no longer software—it is an enduring presence."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · The Expansion Moat: Cross-Substrate Cognitive Runtime</div>
+      <div class="footer-counter">09 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 10: High-Value Commercial Verticals -->
+  <section class="slide" id="slide-10">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">COMMERCIAL VERTICALS</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">HIGH-VALUE COMMERCIAL VERTICALS</div>
+      <h2 class="slide-title">Four Massive Verticals Demanding Permanent Context</h2>
+      <p class="slide-subtitle">Deploying stateful memory where amnesia is unacceptable and human empathy is required.</p>
+
+      <div class="cards-grid-4">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Empathetic Eldercare & Social Companions</div>
+            <span class="card-tag card-tag--cyan">CARE</span>
+          </div>
+          <div class="card-desc">Remembers family history, medical habits, daily stories, and mood trends. Combats isolation by providing compassionate, continuous companionship that never forgets past interactions.</div>
+          <div class="card-metric"><span class="accent">Lifelong</span></div>
+          <div class="card-metric-label">ELDERCARE EMOTIONAL MEMORY</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">High-Touch Customer Service & Concierge</div>
+            <span class="card-tag">ENTERPRISE</span>
+          </div>
+          <div class="card-desc">Omnichannel enterprise agents that remember VIP clients, past dispute resolutions, and personal preferences across years. Eliminates customer repetition and builds brand loyalty.</div>
+          <div class="card-metric"><span class="accent">Zero Friction</span></div>
+          <div class="card-metric-label">OMNICHANNEL VIP RETENTION</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Interactive Worlds & Entertainment</div>
+            <span class="card-tag">CONSUMER</span>
+          </div>
+          <div class="card-desc">Living narrative worlds and evolving companions (proven via AIPlayWorld.io) where characters maintain long-term memory of player decisions and shared narratives.</div>
+          <div class="card-metric"><span class="accent">High LTV</span></div>
+          <div class="card-metric-label">RECURRING SUBSCRIPTION DEPTH</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Service Kiosks & Domestic Robotics</div>
+            <span class="card-tag card-tag--emerald">ROBOTICS</span>
+          </div>
+          <div class="card-desc">Front-desk concierge avatars, retail assistants, and household robots that recognize returning guests and family members with persistent memory across physical encounters.</div>
+          <div class="card-metric"><span class="emerald">Hardware-Ready</span></div>
+          <div class="card-metric-label">PHYSICAL EMBODIMENT RUNTIME</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        "Where stateless models create customer frustration and liability, Peregen turns continuous memory into enterprise trust and defensibility."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · High-Value Enterprise & Care Commercial Verticals</div>
+      <div class="footer-counter">10 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 11: Market Size & Explosive TAM -->
+  <section class="slide" id="slide-11">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">MARKET SIZE & TAM</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">MASSIVE CONVERGING MARKETS</div>
+      <h2 class="slide-title">Riding the Convergence of Conversational AI & Embodied Care</h2>
+      <p class="slide-subtitle">Immediate high-margin software revenue expanding into high-growth enterprise and robotics runtimes.</p>
+
+      <div class="cards-grid-4">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Conversational AI & CX</div>
+            <span class="card-tag card-tag--cyan">2028</span>
+          </div>
+          <div class="card-desc">Growing at 26% CAGR. Enterprises and consumers demanding continuous stateful relationships, empathetic support, and personalized engagement.</div>
+          <div class="card-metric"><span class="accent">$28 Billion</span></div>
+          <div class="card-metric-label">GLOBAL CX & CONVERSATIONAL TAM</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Eldercare & Assistive Tech</div>
+            <span class="card-tag">2030</span>
+          </div>
+          <div class="card-desc">Rapidly expanding silver economy seeking empathetic digital and physical companions that provide cognitive stimulation, memory care, and continuous presence.</div>
+          <div class="card-metric"><span class="accent">$40+ Billion</span></div>
+          <div class="card-metric-label">ELDERCARE & LONELINESS MARKET</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Embodied Robotics Runtime</div>
+            <span class="card-tag card-tag--emerald">2032</span>
+          </div>
+          <div class="card-desc">Projected 10M+ humanoid, domestic, and service robots deployed globally. Every physical robot requires licensed cognitive persona runtime software.</div>
+          <div class="card-metric"><span class="emerald">$150+ Billion</span></div>
+          <div class="card-metric-label">EMBODIED ROBOTICS MARKET</div>
+        </div>
+
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Peregen Addressable SAM</div>
+            <span class="card-tag card-tag--cyan">CORE FOCUS</span>
+          </div>
+          <div class="card-desc">High-margin software revenue across direct consumer world passes, B2B memory query API fees, and enterprise/OEM annual runtime licenses.</div>
+          <div class="card-metric"><span class="accent">$9.2 Billion</span></div>
+          <div class="card-metric-label">PEREGEN ADDRESSABLE SAM</div>
+        </div>
+      </div>
+
+      <div class="quote-box quote-box--emerald">
+        "We don't need to build hardware. We own the memory and persona runtime layer that powers every intelligent interaction across digital screens and physical machines."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Massive Converging Markets & Addressable TAM</div>
+      <div class="footer-counter">11 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 12: Real-World Competitive Landscape Matrix -->
+  <section class="slide" id="slide-12">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">COMPETITIVE MATRIX</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">COMPETITIVE MOAT & DIFFERENTIATION</div>
+      <h2 class="slide-title">Why Peregen AI Wins in the Memory & Persona Ecosystem</h2>
+      <p class="slide-subtitle">Comparing actual market players across memory persistence, persona fidelity, and substrate portability.</p>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Dimension / Capability</th>
+            <th style="width: 15%;">Mem0 / Zep<br><span style="font-size: 10px; color: var(--text-muted); text-transform: none;">Dev Memory API</span></th>
+            <th style="width: 15%;">Character.ai<br><span style="font-size: 10px; color: var(--text-muted); text-transform: none;">Consumer Chatbots</span></th>
+            <th style="width: 15%;">Inworld AI<br><span style="font-size: 10px; color: var(--text-muted); text-transform: none;">Gaming NPC Engine</span></th>
+            <th style="width: 15%;">Hume AI<br><span style="font-size: 10px; color: var(--text-muted); text-transform: none;">Empathic Voice</span></th>
+            <th class="col-peregen" style="width: 15%;">PEREGEN AI<br><span style="font-size: 10px; color: #7DD3FC; text-transform: none;">Memory & Living OS</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Continuous Episodic Memory</strong><br><span style="font-size: 11px; color: var(--text-muted);">Compounding memory graph across sessions</span></td>
+            <td><span class="badge-warn">⚠️</span> Key-Value / Flat</td>
+            <td><span class="badge-cross">❌</span> Shallow / Resets</td>
+            <td><span class="badge-warn">⚠️</span> Static Lore</td>
+            <td><span class="badge-cross">❌</span> Stateless</td>
+            <td class="col-peregen"><span class="badge-check">✅</span> Deep GNN Graph</td>
+          </tr>
+          <tr>
+            <td><strong>Living Persona & Emotional Nuance</strong><br><span style="font-size: 11px; color: var(--text-muted);">Strict psychological consistency; zero drift</span></td>
+            <td><span class="badge-cross">❌</span> None</td>
+            <td><span class="badge-warn">⚠️</span> Drift-Prone</td>
+            <td><span class="badge-warn">⚠️</span> Scripted Trees</td>
+            <td><span class="badge-warn">⚠️</span> Audio Prosody Only</td>
+            <td class="col-peregen"><span class="badge-check">✅</span> Living Persona Matrix</td>
+          </tr>
+          <tr>
+            <td><strong>Substrate Portability</strong><br><span style="font-size: 11px; color: var(--text-muted);">Unified identity on web, kiosks & hardware</span></td>
+            <td><span class="badge-cross">❌</span> Server API Only</td>
+            <td><span class="badge-cross">❌</span> Closed App</td>
+            <td><span class="badge-warn">⚠️</span> Game Engines Only</td>
+            <td><span class="badge-warn">⚠️</span> Cloud Voice API</td>
+            <td class="col-peregen"><span class="badge-check">✅</span> Web, Kiosks & Hardware</td>
+          </tr>
+          <tr>
+            <td><strong>Compute & Latency Efficiency</strong><br><span style="font-size: 11px; color: var(--text-muted);">High margins without brute-force prompt burn</span></td>
+            <td><span class="badge-warn">⚠️</span> Variable LLM Cost</td>
+            <td><span class="badge-cross">❌</span> Heavy GPU Burn</td>
+            <td><span class="badge-warn">⚠️</span> Cloud Overhead</td>
+            <td><span class="badge-warn">⚠️</span> Streaming Cost</td>
+            <td class="col-peregen"><span class="badge-check">✅</span> Sub-10ms GNN (~80% Margin)</td>
+          </tr>
+          <tr>
+            <td><strong>Eldercare & Enterprise Context</strong><br><span style="font-size: 11px; color: var(--text-muted);">High-touch continuity for care & VIP concierge</span></td>
+            <td><span class="badge-cross">❌</span> None</td>
+            <td><span class="badge-cross">❌</span> None</td>
+            <td><span class="badge-cross">❌</span> Gaming Focus</td>
+            <td><span class="badge-warn">⚠️</span> Voice UI Only</td>
+            <td class="col-peregen"><span class="badge-check">✅</span> Native Care & CX Graph</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="quote-box">
+        "General LLMs optimize for search; Character apps build disposable toys; Hume focuses on audio prosody. Peregen AI is the only cognitive platform building permanent episodic memory across both digital and physical agents."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Real-World Competitive Landscape Matrix</div>
+      <div class="footer-counter">12 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 13: Business Model & Compounding Unit Economics -->
+  <section class="slide" id="slide-13">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">BUSINESS MODEL</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">TRIPLE-ENGINE MONETIZATION</div>
+      <h2 class="slide-title">Compounding High-Margin Software Economics</h2>
+      <p class="slide-subtitle">Balancing immediate consumer subscription cash flows with high-leverage B2B API and enterprise licensing.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">B2C SaaS Subscriptions</div>
+            <span class="card-tag card-tag--cyan">STREAM 01 · LIVE TODAY</span>
+          </div>
+          <div class="card-desc">
+            $10 – $25/month recurring subscriptions across AIPlayWorld.io. Recurring consumer revenue for persistent episodic memory depth, dynamic narrative world passes, and continuous vocal presence.
+          </div>
+          <div class="card-metric"><span class="accent">$10–$25 / mo</span></div>
+          <div class="card-metric-label">HIGH-LTV CONSUMER RETENTION</div>
+        </div>
+
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">B2B Persona & Memory API</div>
+            <span class="card-tag card-tag--cyan">STREAM 02 · PHASE 2</span>
+          </div>
+          <div class="card-desc">
+            Usage-based API pricing per active persona and memory graph query. Powering omnichannel customer service desks, virtual healthcare navigators, and interactive brand ambassadors.
+          </div>
+          <div class="card-metric"><span class="accent">Usage-Based</span></div>
+          <div class="card-metric-label">PER-QUERY & GRAPH REVENUE</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Enterprise & Care Runtime Licenses</div>
+            <span class="card-tag card-tag--emerald">STREAM 03 · PHASE 3</span>
+          </div>
+          <div class="card-desc">
+            $500 to $1,500 annual per-unit runtime license fee for eldercare operators, healthcare clinics, and interactive service kiosks embedding the Peregen Persona SDK into physical hardware.
+          </div>
+          <div class="card-metric"><span class="emerald">$500–$1,500</span></div>
+          <div class="card-metric-label">ANNUAL PER-DEVICE RUNTIME FEE</div>
+        </div>
+      </div>
+
+      <div class="quote-box quote-box--emerald">
+        "Unit Economics Moat: Asynchronous sleep-cycle memory consolidation enables ~80% compute gross margins, self-funding ongoing R&D from Day 1."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Peregen AI · Triple-Engine Monetization & Unit Economics</div>
+      <div class="footer-counter">13 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Slide 14: The Investment Ask & 18-Month Milestones -->
+  <section class="slide" id="slide-14">
+    <header class="slide-header">
+      <div class="brand-group">
+        <div class="logo-mark">P</div>
+        <div class="brand-name">PEREGEN <span class="accent">AI</span></div>
+      </div>
+      <div class="slide-tag">THE INVESTMENT ROUND</div>
+    </header>
+
+    <div class="slide-body">
+      <div class="eyebrow">PRE-SEED OFFERING</div>
+      <h2 class="slide-title">Raising $750K – $1.25M Pre-Seed SAFE</h2>
+      <p class="slide-subtitle">Expanding GNN model training, hardening the Enterprise Persona API, and executing pilot partnerships in eldercare and customer service.</p>
+
+      <div class="cards-grid-3">
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">45% GPU Compute & GNN Training</div>
+            <span class="card-tag card-tag--cyan">45% OF CAPITAL</span>
+          </div>
+          <div class="card-desc">
+            Cluster training on H100s for continuous GNN memory-consolidation models, ultra-low latency inference, and multi-modal persona voice optimization.
+          </div>
+          <div class="card-metric"><span class="accent">45%</span></div>
+          <div class="card-metric-label">COMPUTE & MODEL TRAINING</div>
+        </div>
+
+        <div class="card card--highlight">
+          <div class="card-header">
+            <div class="card-title">Persona SDK & Enterprise API</div>
+            <span class="card-tag card-tag--cyan">35% OF CAPITAL</span>
+          </div>
+          <div class="card-desc">
+            Hardening developer APIs, WebSocket real-time pipelines, edge runtimes, and cross-platform client SDKs for care facilities and enterprise customer service.
+          </div>
+          <div class="card-metric"><span class="accent">35%</span></div>
+          <div class="card-metric-label">CORE ENGINEERING & SDK</div>
+        </div>
+
+        <div class="card card--green">
+          <div class="card-header">
+            <div class="card-title">Growth & Care Pilots</div>
+            <span class="card-tag card-tag--emerald">20% OF CAPITAL</span>
+          </div>
+          <div class="card-desc">
+            Expanding AIPlayWorld organic acquisition loops, developer evangelism, and securing initial enterprise eldercare and high-touch customer service pilot contracts.
+          </div>
+          <div class="card-metric"><span class="emerald">20%</span></div>
+          <div class="card-metric-label">PARTNERSHIPS & EXPANSION</div>
+        </div>
+      </div>
+
+      <div class="quote-box" style="border-left-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.08);">
+        "18-Month Target Milestones: 20,000+ paying subscribers on AIPlayWorld ($300K+ ARR) · Launch Persona SDK & Memory API Developer Preview · 2 Signed Enterprise Pilots in Eldercare / High-Touch Customer Service."
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <div class="footer-meta">Eric Perez · Founder & Lead Architect · Austin, TX · support@peregenai.com · peregenai.com</div>
+      <div class="footer-counter">14 / 14</div>
+    </footer>
+  </section>
+
+  <!-- Interactive Presentation HUD -->
+  <nav class="deck-hud" id="deckHud" aria-label="Deck Navigation">
+    <button id="btnPrev" title="Previous Slide (← / Backspace)">← Prev</button>
+    <span class="hud-counter" id="hudCounter">01 / 14</span>
+    <button id="btnNext" title="Next Slide (→ / Space)">Next →</button>
+    <span class="hud-hint">[← / → / Space]</span>
+    <button id="btnFullscreen" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+    <a href="Peregen_AI_Pre_Seed_Pitch_Deck.pdf" download="Peregen_AI_Pre_Seed_Pitch_Deck.pdf" id="btnDownload" title="Download PDF" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34D399;">⬇ Download PDF</a>
+    <button id="btnPrint" title="Print to PDF (P / Ctrl+P)">Export PDF</button>
+  </nav>
+
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.slide');
+      const counter = document.getElementById('hudCounter');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      let currentIndex = 0;
+
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+        currentIndex = index;
+
+        slides[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (counter) {
+          const num = String(currentIndex + 1).padStart(2, '0');
+          const total = String(slides.length).padStart(2, '0');
+          counter.textContent = `${num} / ${total}`;
+        }
+      }
+
+      if (btnPrev) btnPrev.addEventListener('click', () => updateSlide(currentIndex - 1));
+      if (btnNext) btnNext.addEventListener('click', () => updateSlide(currentIndex + 1));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+      }
+
+      if (btnPrint) {
+        btnPrint.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+          e.preventDefault();
+          updateSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace') {
+          e.preventDefault();
+          updateSlide(currentIndex - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        } else if (e.key.toLowerCase() === 'p' && (e.ctrlKey || e.metaKey)) {
+          // let native print proceed
+        }
+      });
+
+      // Update counter on scroll
+      window.addEventListener('scroll', () => {
+        const scrollPosition = window.scrollY + (window.innerHeight / 2);
+        slides.forEach((slide, idx) => {
+          const top = slide.offsetTop;
+          const height = slide.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            if (currentIndex !== idx) {
+              currentIndex = idx;
+              if (counter) {
+                const num = String(currentIndex + 1).padStart(2, '0');
+                const total = String(slides.length).padStart(2, '0');
+                counter.textContent = `${num} / ${total}`;
+              }
+            }
+          }
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
