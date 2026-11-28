@@ -3,7 +3,7 @@
 :root { font-family: 'Manrope', sans-serif; color: #17171b; background: #f1eee8; font-synthesis: none; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #f1eee8; }
+body { margin: 0; min-width: 320px; color: #17171b; background: #f1eee8; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 .site-shell { position: relative; overflow: hidden; background: #f1eee8; }
@@ -54,18 +54,22 @@ h1 { max-width: 800px; margin-bottom: 31px; font-size: clamp(4rem, 8vw, 8.3rem);
 .hero-footer { position: absolute; bottom: 27px; left: 5vw; right: 5vw; display: flex; justify-content: space-between; color: #928d9a; font: 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .05em; }
 .scroll-note { color: #c4bfd0; }
 .section-pad { padding: 150px 10vw 150px 5vw; }
-.manifesto { position: relative; background: #ddd8ce; isolation: isolate; overflow: hidden; }
+.manifesto { position: relative; color: #000; background: #ddd8ce; isolation: isolate; overflow: hidden; }
 .manifesto-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .manifesto::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(221,216,206,.5); }
 .manifesto > *:not(.manifesto-video) { position: relative; z-index: 2; }
 .section-kicker { color: #6c6871; }
 .manifesto-grid { display: grid; grid-template-columns: 1fr 2.1fr; gap: 8vw; }
-.manifesto-label { max-width: 180px; font-size: 14px; line-height: 1.5; }
-.manifesto h2 { max-width: 920px; margin: 0; font-size: clamp(2.4rem, 4.8vw, 5.8rem); line-height: .98; letter-spacing: -.075em; font-weight: 500; }
-.principles { position: relative; background: #f1eee8; isolation: isolate; overflow: hidden; }
+.manifesto-label { max-width: 180px; font-size: 14px; line-height: 1.5; color: #000; }
+.manifesto h2 { max-width: 920px; margin: 0; font-size: clamp(2.4rem, 4.8vw, 5.8rem); line-height: .98; letter-spacing: -.075em; font-weight: 500; color: #000; }
+.manifesto .section-kicker { color: #000; }
+.manifesto .brand-name-ai { color: #000; }
+.principles { position: relative; color: #000; background: #f1eee8; isolation: isolate; overflow: hidden; }
 .principles-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: .8; pointer-events: none; }
 .principles::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(241,238,232,.15) 0%, rgba(241,238,232,.55) 100%); }
 .principles > *:not(.principles-video) { position: relative; z-index: 2; }
+.principles .section-heading h2 { color: #000; }
+.principles .section-kicker { color: #000; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 62px; }
 .section-heading .section-kicker { margin: 0; }
 .section-heading h2, .capabilities h2 { max-width: 620px; margin: 0; font-size: clamp(3rem, 6vw, 7rem); line-height: .9; letter-spacing: -.08em; font-weight: 600; }
@@ -91,7 +95,9 @@ h1 { max-width: 800px; margin-bottom: 31px; font-size: clamp(4rem, 8vw, 8.3rem);
 .capability-row span { font: 10px 'DM Mono', monospace; color: #8f8999; }
 .capability-row h3 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -.04em; }
 .capability-row p { margin: 0; color: #8f8999; font-size: 12px; line-height: 1.45; }
-.portfolio { background: #ddd8ce; }
+.portfolio { color: #000; background: #ddd8ce; }
+.portfolio .section-heading h2 { color: #000; }
+.portfolio .section-kicker { color: #000; }
 .portfolio-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .portfolio-card { position: relative; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 28px; border-radius: 4px; color: #fff; background: #252338; transition: transform .2s ease; }
 .portfolio-card:hover, .portfolio-card:focus-visible { transform: translateY(-3px); }
