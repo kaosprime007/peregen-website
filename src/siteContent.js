@@ -39,6 +39,42 @@ export const siteContent = {
       accent: 'blue',
     },
   ],
+  investors: {
+    kicker: '05 / Investor Briefing',
+    title: 'Architected for defensibility & scale.',
+    lede: 'Peregen AI compounds enterprise value through proprietary cognitive memory systems, radical inference efficiency, and a multi-stage market flywheel from companions to robotics.',
+    pillars: [
+      {
+        badge: 'Proprietary IP',
+        metric: 'Zero Decay',
+        title: 'Cognitive Architecture & LoCoMo Benchmark',
+        description: 'Hierarchical episodic memory graphs, emotional streak tracking, and psychological persona consistency across unlimited sessions. Eliminates LLM statelessness at the infrastructure layer.',
+      },
+      {
+        badge: 'Unit Economics',
+        metric: '70%+ Cost Savings',
+        title: 'Sub-200ms Synthesized Retrieval',
+        description: 'Traditional multi-turn agents dump 100k+ tokens into prompt contexts—exploding inference costs. Peregen compresses and synthesizes salient context, cutting ongoing token overhead by over 70%.',
+      },
+      {
+        badge: 'Market Flywheel',
+        metric: '$100B+ TAM',
+        title: 'B2C Proving Ground → B2B → Embodied Robotics',
+        description: 'Live consumer companion platforms (AIPlaymate.io, AIPlayWorld.io) generate real-world retention telemetry, training our core persona engines for future B2B SDKs and humanoid robotics.',
+      },
+    ],
+    cta: {
+      heading: 'Request Confidential Deck & Diligence Access',
+      subheading: 'Accredited investors and strategic partners can request full financial models, technical whitepapers, and our NVIDIA Inception presentation.',
+      actionText: 'Request Investor Deck',
+      subject: 'Peregen AI — Investor Deck & Diligence Request',
+    },
+    facts: [
+      { label: 'Headquarters', value: 'Austin, Texas' },
+      { label: 'Products In Market', value: 'AIPlaymate.io · AIPlayWorld.io' },
+      { label: 'Ecosystem', value: 'NVIDIA Inception Program' },
+    ],
+  },
   contact: {
     email: 'support@peregenai.com',
     address: '5900 Balcones Drive Suite 100, Austin, TX 78731',

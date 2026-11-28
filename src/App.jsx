@@ -411,6 +411,7 @@ function App() {
           <a href="#why" onClick={() => setMenuOpen(false)}>Why <BrandText>Peregen AI</BrandText></a>
           <a href="#principles" onClick={() => setMenuOpen(false)}>Principles</a>
           <a href="#portfolio" onClick={() => setMenuOpen(false)}>Portfolio</a>
+          <a href="#investors" onClick={() => setMenuOpen(false)}>Investors</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
         <button className={`sound-toggle ${soundOn ? 'sound-toggle--active' : ''}`} type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? siteContent.interactions.soundOff : siteContent.interactions.soundOn}><span className="sound-dot" />{soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}<span className="sound-label">{soundOn ? 'Sound on' : 'Sound off'}</span></button>
@@ -425,7 +426,7 @@ function App() {
           <motion.p className="hero-description" {...fadeUp(reduce, 0.16)}><BrandText>{siteContent.hero.description}</BrandText></motion.p>
           <motion.div className="hero-actions" {...fadeUp(reduce, 0.24)}><a className="button button--dark" href="#contact">Explore <BrandText>Peregen AI</BrandText> <ArrowUpRight size={17} /></a><a className="text-link" href="#why">Scroll to discover <ArrowDownRight size={16} /></a></motion.div>
         </div>
-        <motion.div className="hero-visual" {...fadeUp(reduce, 0.18)}><LogoMotion reduce={reduce} compact={compact} /><div className="hero-index">01 <span>/</span> 05</div></motion.div>
+        <motion.div className="hero-visual" {...fadeUp(reduce, 0.18)}><LogoMotion reduce={reduce} compact={compact} /><div className="hero-index">01 <span>/</span> 06</div></motion.div>
         <div className="hero-footer"><span>From digital companions to physical robotics: building the architecture of presence.</span><span className="scroll-note">Scroll for more ↓</span></div>
       </section>
 
@@ -490,7 +491,51 @@ function App() {
         </div>
       </section>
 
-      <section className="contact section-pad" id="contact"><motion.div {...fadeUp(reduce)}><div className="section-kicker">05 / Begin</div><h2>The future of presence<br /><em>is persistent.</em></h2><p className="contact-lede">Building the memory and persona layers for digital companions and next-generation robotics. Join the early access circle.</p><form className="signup-form" action={`https://formsubmit.co/${siteContent.contact.email}`} method="POST" acceptCharset="UTF-8" onSubmit={submitEmail}><input type="hidden" name="_subject" value={siteContent.contact.signupSubject} /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_next" value="https://peregenai.com/?joined=1#contact" /><input type="hidden" name="source" value="peregenai.com" /><label className="sr-only" htmlFor="email">Email address</label><input id="email" name="email" type="email" placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" disabled={signupStatus === 'sent'} required /><label className="sr-only" htmlFor="company">Company</label><input className="signup-honey" id="company" name="_honey" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(event) => setHoney(event.target.value)} /><button className="button button--light" type="submit" disabled={signupStatus === 'sent'}>{signupStatus === 'sent' ? 'You’re on the list' : 'Get early access'} <ArrowUpRight size={17} /></button></form>{signupStatus === 'sent' ? <p className="signup-status" role="status">You’re on the list. We’ll reach you at the address you sent.</p> : null}<div className="contact-details"><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a><address>{siteContent.contact.address}</address></div></motion.div></section>
+      <section className="investors section-pad" id="investors">
+        <motion.div className="section-heading" {...fadeUp(reduce)}>
+          <div className="section-kicker">{siteContent.investors.kicker}</div>
+          <h2>{siteContent.investors.title}</h2>
+        </motion.div>
+        <motion.p className="investors-lede" {...fadeUp(reduce, 0.08)}>
+          <BrandText>{siteContent.investors.lede}</BrandText>
+        </motion.p>
+        <div className="investors-grid">
+          {siteContent.investors.pillars.map((pillar, index) => (
+            <motion.div className="investor-card" key={pillar.title} {...fadeUp(reduce, index * 0.08)}>
+              <div className="investor-card-header">
+                <span className="investor-badge">{pillar.badge}</span>
+                <span className="investor-metric">{pillar.metric}</span>
+              </div>
+              <h3>{pillar.title}</h3>
+              <p><BrandText>{pillar.description}</BrandText></p>
+            </motion.div>
+          ))}
+        </div>
+        <motion.div className="investors-cta-bar" {...fadeUp(reduce, 0.24)}>
+          <div className="investors-cta-copy">
+            <h3>{siteContent.investors.cta.heading}</h3>
+            <p>{siteContent.investors.cta.subheading}</p>
+          </div>
+          <div className="investors-cta-actions">
+            <a
+              className="button button--investor"
+              href={`mailto:${siteContent.contact.email}?subject=${encodeURIComponent(siteContent.investors.cta.subject)}`}
+            >
+              {siteContent.investors.cta.actionText} <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </motion.div>
+        <div className="investor-facts-strip">
+          {siteContent.investors.facts.map((fact) => (
+            <div className="investor-fact-item" key={fact.label}>
+              <span className="investor-fact-label">{fact.label}</span>
+              <span className="investor-fact-value">{fact.value}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact section-pad" id="contact"><motion.div {...fadeUp(reduce)}><div className="section-kicker">06 / Begin</div><h2>The future of presence<br /><em>is persistent.</em></h2><p className="contact-lede">Building the memory and persona layers for digital companions and next-generation robotics. Join the early access circle.</p><form className="signup-form" action={`https://formsubmit.co/${siteContent.contact.email}`} method="POST" acceptCharset="UTF-8" onSubmit={submitEmail}><input type="hidden" name="_subject" value={siteContent.contact.signupSubject} /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_next" value="https://peregenai.com/?joined=1#contact" /><input type="hidden" name="source" value="peregenai.com" /><label className="sr-only" htmlFor="email">Email address</label><input id="email" name="email" type="email" placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" disabled={signupStatus === 'sent'} required /><label className="sr-only" htmlFor="company">Company</label><input className="signup-honey" id="company" name="_honey" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(event) => setHoney(event.target.value)} /><button className="button button--light" type="submit" disabled={signupStatus === 'sent'}>{signupStatus === 'sent' ? 'You’re on the list' : 'Get early access'} <ArrowUpRight size={17} /></button></form>{signupStatus === 'sent' ? <p className="signup-status" role="status">You’re on the list. We’ll reach you at the address you sent.</p> : null}<div className="contact-details"><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a><address>{siteContent.contact.address}</address></div></motion.div></section>
 
       <footer className="site-footer"><div className="brand"><BrandMark /><span><BrandText>Peregen AI</BrandText></span></div><span>Persistent memory and persona engines for digital worlds and robotics.</span><SocialLinks /><span>© 2026 <BrandText>Peregen AI</BrandText></span></footer>
     </main>
