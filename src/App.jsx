@@ -406,7 +406,7 @@ function App() {
       <div className="grain" aria-hidden="true" />
       <OrbitalCursor reduce={reduce} />
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Peregen AI home"><BrandMark /><span>Peregen <span className="brand-name-ai">AI</span></span></a>
+        <a className="brand" href="#top" aria-label="PEREGEN AI home"><BrandMark /><span>PEREGEN <span className="brand-name-ai">AI</span></span></a>
         <nav className={`main-nav ${menuOpen ? 'main-nav--open' : ''}`}>
           <a href="#why" onClick={() => setMenuOpen(false)}>Why <BrandText>Peregen AI</BrandText></a>
           <a href="#principles" onClick={() => setMenuOpen(false)}>Principles</a>
@@ -533,6 +533,17 @@ function App() {
             </div>
           ))}
         </div>
+        <motion.div className="startup-programs-strip" {...fadeUp(reduce, 0.32)}>
+          <div className="startup-programs-label">{siteContent.investors.partnersHeading}</div>
+          <div className="startup-programs-grid">
+            {siteContent.investors.partners.map((partner) => (
+              <div className="startup-program-item" key={partner.name} title={partner.name}>
+                <img src={partner.logo} alt={partner.name} className={`partner-logo partner-logo--${partner.type}`} />
+                {partner.type === 'icon' ? <span>{partner.name}</span> : null}
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       <section className="contact section-pad" id="contact"><motion.div {...fadeUp(reduce)}><div className="section-kicker">06 / Begin</div><h2>The future of presence<br /><em>is persistent.</em></h2><p className="contact-lede">Building the memory and persona layers for digital companions and next-generation robotics. Join the early access circle.</p><form className="signup-form" action={`https://formsubmit.co/${siteContent.contact.email}`} method="POST" acceptCharset="UTF-8" onSubmit={submitEmail}><input type="hidden" name="_subject" value={siteContent.contact.signupSubject} /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_next" value="https://peregenai.com/?joined=1#contact" /><input type="hidden" name="source" value="peregenai.com" /><label className="sr-only" htmlFor="email">Email address</label><input id="email" name="email" type="email" placeholder="Your email address" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" disabled={signupStatus === 'sent'} required /><label className="sr-only" htmlFor="company">Company</label><input className="signup-honey" id="company" name="_honey" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(event) => setHoney(event.target.value)} /><button className="button button--light" type="submit" disabled={signupStatus === 'sent'}>{signupStatus === 'sent' ? 'You’re on the list' : 'Get early access'} <ArrowUpRight size={17} /></button></form>{signupStatus === 'sent' ? <p className="signup-status" role="status">You’re on the list. We’ll reach you at the address you sent.</p> : null}<div className="contact-details"><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a><address>{siteContent.contact.address}</address></div></motion.div></section>

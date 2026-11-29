@@ -65,14 +65,23 @@ export const siteContent = {
     ],
     cta: {
       heading: 'Request Confidential Deck & Diligence Access',
-      subheading: 'Accredited investors and strategic partners can request full financial models, technical whitepapers, and our NVIDIA Inception presentation.',
+      subheading: 'Accredited investors and strategic partners can request full financial models, technical whitepapers, and diligence materials.',
       actionText: 'Request Investor Deck',
       subject: 'Peregen AI — Investor Deck & Diligence Request',
     },
     facts: [
       { label: 'Headquarters', value: 'Austin, Texas' },
       { label: 'Products In Market', value: 'AIPlaymate.io · AIPlayWorld.io' },
-      { label: 'Ecosystem', value: 'NVIDIA Inception Program' },
+      { label: 'Infrastructure', value: 'Bare-Metal GPU & Real-Time Cloud' },
+    ],
+    partnersHeading: 'Supported by AI & Cloud Startup Programs',
+    partners: [
+      { name: 'Nirvana Labs', logo: '/partners/nirvanalabs.svg', type: 'icon' },
+      { name: 'ElevenLabs', logo: '/partners/elevenlabs.svg', type: 'icon' },
+      { name: 'Sentry', logo: '/partners/sentry.svg', type: 'icon' },
+      { name: 'LiveKit', logo: '/partners/livekit.svg', type: 'icon' },
+      { name: 'Runware.ai', logo: '/partners/runware.svg', type: 'lockup' },
+      { name: 'Cartesia', logo: '/partners/cartesia.svg', type: 'lockup' },
     ],
   },
   contact: {
