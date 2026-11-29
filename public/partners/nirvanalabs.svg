@@ -7,9 +7,9 @@
 </g>
 <defs>
 <linearGradient id="paint0_linear_570_31934" x1="25.9998" y1="-5.95957e-05" x2="4.99976" y2="28.4999" gradientUnits="userSpaceOnUse">
-<stop stop-color="#625CE2"/>
-<stop offset="0.664835" stop-color="#948BEB"/>
-<stop offset="1" stop-color="#C5BAF4"/>
+<stop stop-color="#9d97ff"/>
+<stop offset="0.664835" stop-color="#c8bfff"/>
+<stop offset="1" stop-color="#f1eee8"/>
 </linearGradient>
 </defs>
 </svg>

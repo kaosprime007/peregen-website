@@ -535,13 +535,19 @@ function App() {
         </div>
         <motion.div className="startup-programs-strip" {...fadeUp(reduce, 0.32)}>
           <div className="startup-programs-label">{siteContent.investors.partnersHeading}</div>
-          <div className="startup-programs-grid">
-            {siteContent.investors.partners.map((partner) => (
-              <div className="startup-program-item" key={partner.name} title={partner.name}>
-                <img src={partner.logo} alt={partner.name} className={`partner-logo partner-logo--${partner.type}`} />
-                {partner.type === 'icon' ? <span>{partner.name}</span> : null}
-              </div>
-            ))}
+          <div className="startup-programs-marquee" role="region" aria-label={siteContent.investors.partnersHeading}>
+            <div className="startup-programs-track">
+              {[0, 1].map((dupIndex) => (
+                <div className="startup-programs-group" key={dupIndex} aria-hidden={dupIndex === 1 ? 'true' : undefined}>
+                  {siteContent.investors.partners.map((partner) => (
+                    <div className="startup-program-item" key={`${dupIndex}-${partner.name}`} title={partner.name}>
+                      <img src={partner.logo} alt={dupIndex === 0 ? partner.name : ''} className={`partner-logo partner-logo--${partner.type}`} />
+                      {partner.type === 'icon' ? <span>{partner.name}</span> : null}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </section>
