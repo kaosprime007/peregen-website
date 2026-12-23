@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { siteContent } from '../src/siteContent.js'
 
 test('Peregen AI landing page keeps its core product positioning and Cyclon 1 / Pixan sections', () => {
-  assert.equal(siteContent.hero.eyebrow, 'Cyclon 1 Memory API · Pixan Persona SDK · Embodied Agent Runtime')
+  assert.equal(siteContent.hero.eyebrow, 'Cyclon 1 Memory API · Pixan Safety SDK · Robotics Runtime')
   assert.match(siteContent.hero.title, /memory/i)
   assert.equal(siteContent.hero.backgroundVideo, '/hero-background.mp4')
   assert.equal(siteContent.hero.backgroundVideoMobile, '/hero-background-mobile.mp4')
