@@ -409,13 +409,13 @@ function App() {
         <a className="brand" href="#top" aria-label="PEREGEN AI home"><BrandMark /><span>PEREGEN <span className="brand-name-ai">AI</span></span></a>
         <nav className={`main-nav ${menuOpen ? 'main-nav--open' : ''}`}>
           <a href="#why" onClick={() => setMenuOpen(false)}>Why <BrandText>Peregen AI</BrandText></a>
-          <a href="#principles" onClick={() => setMenuOpen(false)}>Principles</a>
-          <a href="#portfolio" onClick={() => setMenuOpen(false)}>Portfolio</a>
-          <a href="#investors" onClick={() => setMenuOpen(false)}>Investors</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a href="#principles" onClick={() => setMenuOpen(false)}>Architecture</a>
+          <a href="#portfolio" onClick={() => setMenuOpen(false)}>Products</a>
+          <a href="#investors" onClick={() => setMenuOpen(false)}>Pricing</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>API Access</a>
         </nav>
         <button className={`sound-toggle ${soundOn ? 'sound-toggle--active' : ''}`} type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? siteContent.interactions.soundOff : siteContent.interactions.soundOn}><span className="sound-dot" />{soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}<span className="sound-label">{soundOn ? 'Sound on' : 'Sound off'}</span></button>
-        <a className="header-cta" href="#contact">Start a conversation <ArrowUpRight size={15} /></a>
+        <a className="header-cta" href="#contact">Request API Access <ArrowUpRight size={15} /></a>
         <button className="menu-toggle" type="button" aria-label="Toggle menu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
       </header>
 
@@ -424,7 +424,7 @@ function App() {
           <motion.p className="eyebrow" {...fadeUp(reduce)}>{siteContent.hero.eyebrow}</motion.p>
           <motion.h1 {...fadeUp(reduce, 0.08)}>{siteContent.hero.title}</motion.h1>
           <motion.p className="hero-description" {...fadeUp(reduce, 0.16)}><BrandText>{siteContent.hero.description}</BrandText></motion.p>
-          <motion.div className="hero-actions" {...fadeUp(reduce, 0.24)}><a className="button button--dark" href="#contact">Explore <BrandText>Peregen AI</BrandText> <ArrowUpRight size={17} /></a><a className="text-link" href="#why">Scroll to discover <ArrowDownRight size={16} /></a></motion.div>
+          <motion.div className="hero-actions" {...fadeUp(reduce, 0.24)}><a className="button button--dark" href="#contact">Request API Access <ArrowUpRight size={17} /></a><a className="text-link" href="#investors">View SaaS Pricing <ArrowDownRight size={16} /></a></motion.div>
         </div>
         <motion.div className="hero-visual" {...fadeUp(reduce, 0.18)}><LogoMotion reduce={reduce} compact={compact} /><div className="hero-index">01 <span>/</span> 06</div></motion.div>
         <div className="hero-footer"><span>From digital companions to physical robotics: building the architecture of presence.</span><span className="scroll-note">Scroll for more ↓</span></div>
@@ -463,8 +463,8 @@ function App() {
 
       <section className="portfolio section-pad" id="portfolio">
         <motion.div className="section-heading" {...fadeUp(reduce)}>
-          <div className="section-kicker">04 / The portfolio</div>
-          <h2>Out in the world.</h2>
+          <div className="section-kicker">04 / Core Products</div>
+          <h2>Cyclon 1 &amp; Pixan APIs.</h2>
         </motion.div>
         <div className="portfolio-list">
           {siteContent.portfolio.map((project, index) => (
@@ -472,9 +472,7 @@ function App() {
               className={`portfolio-card portfolio-card--${project.accent}`}
               href={project.href}
               key={project.name}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${project.name}`}
+              aria-label={`Explore ${project.name}`}
               {...fadeUp(reduce, index * 0.08)}
             >
               <PortfolioTrace />
@@ -485,7 +483,7 @@ function App() {
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
               </div>
-              <span className="portfolio-visit">Visit site <ArrowUpRight size={16} /></span>
+              <span className="portfolio-visit">Request Access <ArrowUpRight size={16} /></span>
             </motion.a>
           ))}
         </div>
