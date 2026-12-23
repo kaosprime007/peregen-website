@@ -38,6 +38,22 @@ export const siteContent = {
       description: 'Model-agnostic persona fidelity and parasocial safety runtime verified across 1,280 live test cases: 2× character consistency, -65% prompt bloat, 0 youth-safety failures.',
       accent: 'blue',
     },
+    {
+      number: '03',
+      name: 'AIPlayWorld.io',
+      href: 'https://aiplayworld.io',
+      role: 'Live Production Testbed',
+      description: 'Interactive world engine validating Cyclon 1 multi-session episodic memory and autonomous narrative state at scale.',
+      accent: 'blue',
+    },
+    {
+      number: '04',
+      name: 'AIPlaymate.io',
+      href: 'https://aiplaymate.io',
+      role: 'Live Production Testbed',
+      description: 'Production companion testbed exercising Pixan guardrail policies, character fidelity, and sub-12ms memory retrieval.',
+      accent: 'ink',
+    },
   ],
   benchmarks: {
     kicker: '05 / Live Test Results',
