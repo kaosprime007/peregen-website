@@ -463,29 +463,34 @@ function App() {
 
       <section className="portfolio section-pad" id="portfolio">
         <motion.div className="section-heading" {...fadeUp(reduce)}>
-          <div className="section-kicker">04 / Core Products</div>
-          <h2>Cyclon 1 &amp; Pixan APIs.</h2>
+          <div className="section-kicker">04 / Products &amp; Live Testbeds</div>
+          <h2>Cyclon 1, Pixan &amp; live testbeds.</h2>
         </motion.div>
         <div className="portfolio-list">
-          {siteContent.portfolio.map((project, index) => (
-            <motion.a
-              className={`portfolio-card portfolio-card--${project.accent}`}
-              href={project.href}
-              key={project.name}
-              aria-label={`Explore ${project.name}`}
-              {...fadeUp(reduce, index * 0.08)}
-            >
-              <PortfolioTrace />
-              <span className="portfolio-number">{project.number}</span>
-              <PortfolioOrbit />
-              <div className="portfolio-copy">
-                <p className="portfolio-role">{project.role}</p>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-              </div>
-              <span className="portfolio-visit">Request Access <ArrowUpRight size={16} /></span>
-            </motion.a>
-          ))}
+          {siteContent.portfolio.map((project, index) => {
+            const isExternal = project.href.startsWith('http')
+            return (
+              <motion.a
+                className={`portfolio-card portfolio-card--${project.accent}`}
+                href={project.href}
+                key={project.name}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-label={isExternal ? `Visit ${project.name}` : `Explore ${project.name}`}
+                {...fadeUp(reduce, index * 0.08)}
+              >
+                <PortfolioTrace />
+                <span className="portfolio-number">{project.number}</span>
+                <PortfolioOrbit />
+                <div className="portfolio-copy">
+                  <p className="portfolio-role">{project.role}</p>
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                </div>
+                <span className="portfolio-visit">{isExternal ? 'Visit live testbed' : 'Request Access'} <ArrowUpRight size={16} /></span>
+              </motion.a>
+            )
+          })}
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { siteContent } from '../src/siteContent.js'
 
 test('Peregen AI landing page keeps its core product positioning and Cyclon 1 / Pixan sections', () => {
-  assert.equal(siteContent.hero.eyebrow, 'Cyclon 1 Memory API · Pixan Persona SDK · Embodied Agent Runtime')
+  assert.equal(siteContent.hero.eyebrow, 'Cyclon 1 Memory API · Pixan Safety SDK · Robotics Runtime')
   assert.match(siteContent.hero.title, /memory/i)
   assert.equal(siteContent.hero.backgroundVideo, '/hero-background.mp4')
   assert.equal(siteContent.hero.backgroundVideoMobile, '/hero-background-mobile.mp4')
@@ -19,6 +19,8 @@ test('Peregen AI landing page keeps its core product positioning and Cyclon 1 / 
   assert.deepEqual(siteContent.portfolio.map((project) => [project.name, project.href]), [
     ['Cyclon 1 Memory API', '#contact'],
     ['Pixan Guardrail SDK', '#contact'],
+    ['AIPlayWorld.io', 'https://aiplayworld.io'],
+    ['AIPlaymate.io', 'https://aiplaymate.io'],
   ])
   assert.equal(siteContent.investors.facts[0].value, 'Austin, Texas')
   assert.match(siteContent.investors.facts[2].value, /AIPlayWorld\.io/i)
