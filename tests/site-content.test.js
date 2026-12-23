@@ -20,7 +20,9 @@ test('Peregen AI landing page keeps its core product positioning and Cyclon 1 / 
     ['Cyclon 1 Memory API', '#contact'],
     ['Pixan Guardrail SDK', '#contact'],
   ])
-  assert.equal(siteContent.investors.facts[0].value, 'San Antonio, Texas')
+  assert.equal(siteContent.investors.facts[0].value, 'Austin, Texas')
+  assert.match(siteContent.investors.facts[2].value, /AIPlayWorld\.io/i)
+  assert.match(siteContent.investors.facts[2].value, /AIPlaymate\.io/i)
   assert.deepEqual(siteContent.interactions, {
     soundOn: 'Sound on',
     soundOff: 'Sound off',
@@ -30,7 +32,7 @@ test('Peregen AI landing page keeps its core product positioning and Cyclon 1 / 
   })
   assert.deepEqual(siteContent.contact, {
     email: 'support@peregenai.com',
-    address: 'San Antonio, TX',
+    address: 'Austin, TX',
     signupSubject: 'Peregen AI API & early access request',
   })
   assert.deepEqual(siteContent.social, {

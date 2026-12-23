@@ -77,7 +77,7 @@ export const siteContent = {
   investors: {
     kicker: '05 / SaaS Pricing & Cloud Scale',
     title: 'Repeatable API economics & verified scale.',
-    lede: 'Peregen AI monetizes Cyclon 1 and Pixan through self-serve SaaS tiers and usage-based APIs—backed by continuous cloud inference, pgvector storage, and automated evaluation pipelines.',
+    lede: 'Peregen AI monetizes Cyclon 1 and Pixan through self-serve SaaS tiers and usage-based APIs—backed by continuous cloud inference, pgvector storage, automated evaluation pipelines, and live production testbeds on AIPlayWorld.io and AIPlaymate.io.',
     pillars: [
       {
         badge: 'Developer',
@@ -105,8 +105,9 @@ export const siteContent = {
       subject: 'Peregen AI — API & Sandbox Access Request',
     },
     facts: [
-      { label: 'Headquarters', value: 'San Antonio, Texas' },
+      { label: 'Headquarters', value: 'Austin, Texas' },
       { label: 'Core Products', value: 'Cyclon 1 API · Pixan SDK' },
+      { label: 'Live Testbeds', value: 'AIPlayWorld.io · AIPlaymate.io' },
       { label: 'Cloud Workloads', value: 'Inference · pgvector · Eval Pipelines' },
     ],
     partnersHeading: 'Supported by AI & Cloud Startup Programs',
@@ -121,7 +122,7 @@ export const siteContent = {
   },
   contact: {
     email: 'support@peregenai.com',
-    address: 'San Antonio, TX',
+    address: 'Austin, TX',
     signupSubject: 'Peregen AI API & early access request',
   },
   social: {
